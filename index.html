@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CA Pulse — Daily Income Tax, GST & CA Tech Updates</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .glass-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    .card-hover {
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.1);
+      border-color: #cbd5e1;
+    }
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+    .scrollbar-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .brief-panel {
+      animation: fadeSlideDown 0.18s ease-out;
+    }
+    @keyframes fadeSlideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      header, .no-print, #toast, #detailModal, #addModal {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      #updatesGrid {
+        display: block !important;
+      }
+      #updatesGrid article {
+        break-inside: avoid;
+        margin-bottom: 14px;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Top Header -->
+  <header class="bg-slate-900 text-white sticky top-0 z-30 border-b border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3.5">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-teal-400 flex items-center justify-center shadow-md shrink-0">
+            <i data-lucide="landmark" class="w-5 h-5 text-white"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">CA Pulse</h1>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                FY 2026–27
+              </span>
+            </div>
+            <p class="text-xs text-slate-300">Daily Income Tax, GST, ICAI &amp; CA Tech Regulatory Tracker</p>
+          </div>
+        </div>
+
+        <!-- Primary Nav Tabs -->
+        <nav class="flex items-center gap-1 bg-slate-800/80 p-1 rounded-xl border border-slate-700/70 overflow-x-auto scrollbar-hide" aria-label="Primary Navigation">
+          <button id="navFeedBtn" type="button" class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap bg-blue-600 text-white shadow-sm">
+            <i data-lucide="newspaper" class="w-4 h-4"></i>
+            <span>Updates Feed</span>
+          </button>
+          <button id="navCalendarBtn" type="button" class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-700/60">
+            <i data-lucide="calendar-days" class="w-4 h-4"></i>
+            <span>Due Dates</span>
+          </button>
+          <button id="navSourcesBtn" type="button" class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-700/60">
+            <i data-lucide="globe" class="w-4 h-4"></i>
+            <span>Official Sources</span>
+          </button>
+          <button id="navPlaybookBtn" type="button" class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-700/60">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span>Auto-Update Guide</span>
+          </button>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2">
+          <span class="hidden md:inline-flex items-center gap-1.5 text-xs text-slate-300 bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-700">
+            <i data-lucide="calendar" class="w-3.5 h-3.5 text-teal-400"></i>
+            <span>01 Jan 2027</span>
+          </span>
+          <button id="openAddModalBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-500 hover:bg-teal-400 text-slate-950 text-xs sm:text-sm font-semibold transition shadow-sm">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Log Update</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Print-Only Morning Digest Header -->
+    <div class="hidden print-only mb-5 pb-3 border-b-2 border-slate-900">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-xl font-bold text-slate-900">CA Pulse — Morning Regulatory Digest</h1>
+          <p class="text-xs text-slate-600">Income Tax, GST, MCA &amp; ICAI Compliance Briefing • FY 2026–27</p>
+        </div>
+        <div class="text-right text-xs text-slate-600">
+          <p class="font-semibold text-slate-900">Date: 01 Jan 2027</p>
+          <p id="printFilterSummary">All Regulatory Updates</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 1: UPDATES FEED -->
+    <section id="viewFeed" class="space-y-5">
+      <!-- Quick KPI Summary Strip -->
+      <div class="no-print grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <button id="kpiAllBtn" type="button" class="glass-card card-hover rounded-xl p-3.5 text-left flex items-center justify-between">
+          <div>
+            <p class="text-xs font-medium text-slate-500">Total Tracked</p>
+            <p id="kpiTotal" class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">0</p>
+          </div>
+          <div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center">
+            <i data-lucide="layers" class="w-4 h-4"></i>
+          </div>
+        </button>
+
+        <button id="kpiActiveBtn" type="button" class="glass-card card-hover rounded-xl p-3.5 text-left flex items-center justify-between">
+          <div>
+            <p class="text-xs font-medium text-slate-500">Latest / Active Now</p>
+            <p id="kpiActive" class="text-xl sm:text-2xl font-bold text-emerald-600 mt-0.5">0</p>
+          </div>
+          <div class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+          </div>
+        </button>
+
+        <button id="kpiFutureBtn" type="button" class="glass-card card-hover rounded-xl p-3.5 text-left flex items-center justify-between">
+          <div>
+            <p class="text-xs font-medium text-slate-500">Upcoming (2027)</p>
+            <p id="kpiFuture" class="text-xl sm:text-2xl font-bold text-amber-600 mt-0.5">0</p>
+          </div>
+          <div class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+            <i data-lucide="clock" class="w-4 h-4"></i>
+          </div>
+        </button>
+
+        <button id="kpiSavedBtn" type="button" class="glass-card card-hover rounded-xl p-3.5 text-left flex items-center justify-between">
+          <div>
+            <p class="text-xs font-medium text-slate-500">Saved for Clients</p>
+            <p id="kpiSaved" class="text-xl sm:text-2xl font-bold text-blue-600 mt-0.5">0</p>
+          </div>
+          <div class="w-9 h-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+            <i data-lucide="bookmark" class="w-4 h-4"></i>
+          </div>
+        </button>
+      </div>
+
+      <!-- Command Center: Above Category Buttons + Client Filter + Prompt Box + Get Updates / Clear List -->
+      <div class="no-print glass-card rounded-2xl p-4 sm:p-6 space-y-5">
+        <!-- 1. Above Buttons: GST / Income Tax / CA Tech / MCA -->
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">1. Select Update Category</span>
+            <div class="flex items-center gap-1.5 flex-wrap" id="timelinePills">
+              <button type="button" data-timeline="All" class="timeline-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white transition">All Timelines</button>
+              <button type="button" data-timeline="Latest" class="timeline-btn px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Latest / Active</button>
+              <button type="button" data-timeline="Older" class="timeline-btn px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Older Updates</button>
+              <button type="button" data-timeline="Future" class="timeline-btn px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Upcoming / Future</button>
+            </div>
+          </div>
+
+          <div id="categoryButtons" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+            <button type="button" data-category="All" class="cat-btn flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-sm font-semibold transition bg-slate-900 text-white border-slate-900 shadow-sm">
+              <span class="flex items-center gap-2 truncate"><i data-lucide="layout-grid" class="w-4 h-4 shrink-0"></i><span>All Updates</span></span>
+              <span data-count="All" class="text-xs px-1.5 py-0.5 rounded-md bg-white/20">0</span>
+            </button>
+
+            <button type="button" data-category="GST" class="cat-btn flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-sm font-semibold transition bg-white text-slate-700 border-slate-200 hover:border-teal-400 hover:bg-teal-50/50">
+              <span class="flex items-center gap-2 truncate"><i data-lucide="receipt" class="w-4 h-4 text-teal-600 shrink-0"></i><span>GST Updates</span></span>
+              <span data-count="GST" class="text-xs px-1.5 py-0.5 rounded-md bg-teal-50 text-teal-700">0</span>
+            </button>
+
+            <button type="button" data-category="Income Tax" class="cat-btn flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-sm font-semibold transition bg-white text-slate-700 border-slate-200 hover:border-blue-400 hover:bg-blue-50/50">
+              <span class="flex items-center gap-2 truncate"><i data-lucide="indian-rupee" class="w-4 h-4 text-blue-600 shrink-0"></i><span>Income Tax</span></span>
+              <span data-count="Income Tax" class="text-xs px-1.5 py-0.5 rounded-md bg-blue-50 text-blue-700">0</span>
+            </button>
+
+            <button type="button" data-category="CA Tech & ICAI" class="cat-btn flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-sm font-semibold transition bg-white text-slate-700 border-slate-200 hover:border-violet-400 hover:bg-violet-50/50">
+              <span class="flex items-center gap-2 truncate"><i data-lucide="cpu" class="w-4 h-4 text-violet-600 shrink-0"></i><span>CA Tech &amp; ICAI</span></span>
+              <span data-count="CA Tech & ICAI" class="text-xs px-1.5 py-0.5 rounded-md bg-violet-50 text-violet-700">0</span>
+            </button>
+
+            <button type="button" data-category="MCA" class="cat-btn flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-sm font-semibold transition bg-white text-slate-700 border-slate-200 hover:border-rose-400 hover:bg-rose-50/50 col-span-2 sm:col-span-1">
+              <span class="flex items-center gap-2 truncate"><i data-lucide="building-2" class="w-4 h-4 text-rose-600 shrink-0"></i><span>MCA / Law</span></span>
+              <span data-count="MCA" class="text-xs px-1.5 py-0.5 rounded-md bg-rose-50 text-rose-700">0</span>
+            </button>
+          </div>
+
+          <!-- Client-Type Quick Filter Tags -->
+          <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-1.5" id="clientTypePills">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mr-1 flex items-center gap-1">
+              <i data-lucide="briefcase" class="w-3.5 h-3.5"></i> Client Type:
+            </span>
+            <button type="button" data-client-type="All" class="client-type-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-600 text-white transition">All Clients</button>
+            <button type="button" data-client-type="SME / MSME" class="client-type-btn px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">SME / MSME</button>
+            <button type="button" data-client-type="Exporters" class="client-type-btn px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Exporters</button>
+            <button type="button" data-client-type="Corporate / Ind AS" class="client-type-btn px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Corporate / Ind AS</button>
+            <button type="button" data-client-type="Non-Residents" class="client-type-btn px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Non-Residents</button>
+            <button type="button" data-client-type="Audit Firms" class="client-type-btn px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Audit Firms</button>
+          </div>
+        </div>
+
+        <!-- 2. Prompt Box for Older Updates & Future Changes -->
+        <div class="pt-1 border-t border-slate-100">
+          <label for="promptInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
+            2. Ask for Older Updates, Future Changes, or Applicability
+          </label>
+          <div class="relative">
+            <div class="absolute top-3 left-3.5 text-slate-400 pointer-events-none">
+              <i data-lucide="search" class="w-4 h-4"></i>
+            </div>
+            <textarea
+              id="promptInput"
+              rows="2"
+              placeholder='Type a prompt or keyword — e.g., "Show future GST changes for Apr 2027", "Older updates from Sep–Nov 2026", "Form 167 crypto applicability", "Rule 86A", "Ind AS 118"...'
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 text-sm text-slate-900 placeholder:text-slate-400 outline-none resize-none transition"
+            ></textarea>
+          </div>
+
+          <!-- Quick Prompt Chips -->
+          <div class="flex flex-wrap items-center gap-1.5 mt-2.5">
+            <span class="text-[11px] font-medium text-slate-400 mr-1">Try:</span>
+            <button type="button" data-prompt="Show upcoming future changes for Jan and Apr 2027" class="prompt-chip text-xs px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200/80 hover:bg-amber-100 transition">
+              Future changes (2027)
+            </button>
+            <button type="button" data-prompt="Show older updates from Sep to Nov 2026" class="prompt-chip text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition">
+              Older updates (Sep–Nov 2026)
+            </button>
+            <button type="button" data-prompt="RCM e-Invoicing applicability" class="prompt-chip text-xs px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200/80 hover:bg-teal-100 transition">
+              RCM e-Invoicing
+            </button>
+            <button type="button" data-prompt="Form 167 crypto reporting Income Tax Act 2025" class="prompt-chip text-xs px-2.5 py-1 rounded-full bg-blue-50 text-blue-800 border border-blue-200/80 hover:bg-blue-100 transition">
+              Crypto Form 167
+            </button>
+            <button type="button" data-prompt="Ind AS 118 MCA applicability" class="prompt-chip text-xs px-2.5 py-1 rounded-full bg-rose-50 text-rose-800 border border-rose-200/80 hover:bg-rose-100 transition">
+              Ind AS 118
+            </button>
+          </div>
+
+          <!-- 3. Action Buttons Below Prompt Box: Get Updates & Clear List -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mt-4">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button id="getUpdatesBtn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-sm font-semibold shadow-sm transition">
+                <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                <span>Get Updates</span>
+              </button>
+              <button id="clearListBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-300 hover:border-rose-300 text-sm font-semibold transition">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                <span>Clear List</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="savedFilterBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">
+                <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+                <span>Saved Only</span>
+              </button>
+              <button id="printDigestBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition" title="Print or save filtered updates as a PDF Morning Digest">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                <span>Print / PDF Digest</span>
+              </button>
+              <button id="exportJsonBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition" title="Export current updates as JSON">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span>Export JSON</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prompt Insight Banner -->
+      <div id="insightBanner" class="no-print hidden rounded-xl bg-blue-50 border border-blue-200 px-4 py-3 flex items-start justify-between gap-3">
+        <div class="flex items-start gap-2.5">
+          <i data-lucide="info" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i>
+          <p id="insightText" class="text-xs sm:text-sm text-blue-900 leading-relaxed"></p>
+        </div>
+        <button id="resetQueryBtn" type="button" class="text-xs font-semibold text-blue-700 hover:text-blue-900 underline shrink-0">Reset</button>
+      </div>
+
+      <!-- Results Header -->
+      <div class="no-print flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <h2 id="feedHeading" class="text-base font-bold text-slate-900">All Regulatory Updates</h2>
+          <span id="resultsCountBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700">0 updates</span>
+          <span id="dataSourceStatus" class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200" title="Auto-checks ./updates.json on startup">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <span>Built-in Verified Feed</span>
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="toggleAllSummariesBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold transition">
+            <i data-lucide="list-checks" class="w-3.5 h-3.5"></i>
+            <span id="toggleAllSummariesText">Expand All Briefs</span>
+          </button>
+          <div class="flex items-center gap-1.5">
+            <label for="sortSelect" class="text-xs text-slate-500 font-medium">Sort:</label>
+            <select id="sortSelect" class="text-xs font-medium bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 outline-none focus:border-blue-500">
+              <option value="newest">Newest Issued First</option>
+              <option value="effective">Upcoming Effective Date</option>
+              <option value="oldest">Oldest Issued First</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Updates Cards Container -->
+      <div id="updatesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- Cleared / Empty State -->
+      <div id="emptyState" class="hidden glass-card rounded-2xl p-10 text-center">
+        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="inbox" class="w-6 h-6"></i>
+        </div>
+        <h3 id="emptyTitle" class="text-base font-bold text-slate-900">List cleared</h3>
+        <p id="emptySubtitle" class="text-sm text-slate-500 max-w-md mx-auto mt-1">
+          Enter a query in the prompt box above and click <strong>Get Updates</strong>, or select a category button to reload regulatory notifications.
+        </p>
+        <button id="reloadAllBtn" type="button" class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          <span>Reload All Updates</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 1B: COMPLIANCE DUE-DATE CALENDAR -->
+    <section id="viewCalendar" class="hidden space-y-5">
+      <div class="glass-card rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-amber-800 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">
+              <i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i> Statutory Deadlines • Jan – May 2027
+            </span>
+            <h2 class="text-xl font-bold text-slate-900 mt-2">Compliance Due-Date Calendar &amp; Countdown</h2>
+            <p class="text-sm text-slate-600 mt-1 max-w-2xl">
+              Track upcoming GST, Income Tax, MCA, and CA Tech cutovers with live day countdowns, urgency badges, and one-tap WhatsApp reminders from today (01 Jan 2027).
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="calendarFilterBtns">
+            <button type="button" data-cal-cat="All" class="cal-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition">All</button>
+            <button type="button" data-cal-cat="GST" class="cal-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">GST</button>
+            <button type="button" data-cal-cat="Income Tax" class="cal-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Income Tax</button>
+            <button type="button" data-cal-cat="MCA" class="cal-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">MCA</button>
+            <button type="button" data-cal-cat="CA Tech & ICAI" class="cal-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">CA Tech &amp; ICAI</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="calendarGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- VIEW 2: OFFICIAL SOURCES DIRECTORY -->
+    <section id="viewSources" class="hidden space-y-5">
+      <div class="glass-card rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full border border-teal-200">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Verified Official Portals
+            </span>
+            <h2 class="text-xl font-bold text-slate-900 mt-2">Authoritative Sources for CA Professionals</h2>
+            <p class="text-sm text-slate-600 mt-1 max-w-2xl">
+              Primary government and institute portals to verify notifications, circulars, effective dates, and technical advisories for Income Tax, GST, ICAI, and MCA compliance.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="sourceFilterBtns">
+            <button type="button" data-src-cat="All" class="src-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition">All</button>
+            <button type="button" data-src-cat="Income Tax" class="src-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Income Tax</button>
+            <button type="button" data-src-cat="GST" class="src-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">GST</button>
+            <button type="button" data-src-cat="CA Tech & ICAI" class="src-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">CA Tech &amp; ICAI</button>
+            <button type="button" data-src-cat="MCA" class="src-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">MCA</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="sourcesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- VIEW 3: AUTO-UPDATE & NEWS FEED PLAYBOOK -->
+    <section id="viewPlaybook" class="hidden space-y-5">
+      <div class="glass-card rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-slate-900 to-slate-800 text-white border-slate-700">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-amber-300 bg-amber-500/15 px-2.5 py-1 rounded-full border border-amber-400/30">
+              <i data-lucide="zap" class="w-3.5 h-3.5"></i> Website Automation Blueprint
+            </span>
+            <h2 class="text-xl sm:text-2xl font-bold mt-2">How to Keep Your CA Website Automatically Updated Daily</h2>
+            <p class="text-sm text-slate-300 mt-1 max-w-2xl">
+              Practical architecture suggestions to pull real-time Income Tax, GST, ICAI, and MCA updates into your live site every morning without manual copy-pasting.
+            </p>
+          </div>
+          <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-3.5 min-w-[210px]">
+            <div class="flex items-center justify-between text-xs text-slate-300 mb-1.5">
+              <span>Setup Readiness</span>
+              <span id="playbookProgressText" class="font-bold text-teal-400">0 / 5 done</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-700 overflow-hidden">
+              <div id="playbookProgressBar" class="h-full bg-teal-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Concrete Suggestions Cards -->
+      <div id="playbookCards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- Recommended Daily Pipeline Diagram -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6">
+        <h3 class="text-base font-bold text-slate-900 mb-1">Recommended Zero-Cost Daily Update Pipeline</h3>
+        <p class="text-xs text-slate-500 mb-4">Runs automatically at 8:00 AM IST every day using GitHub Actions + static hosting (Vercel / Netlify / Cloudflare Pages). This portal already auto-checks <code class="text-[11px] bg-slate-100 px-1 rounded">./updates.json</code> on load!</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+            <span class="text-[11px] font-bold text-blue-600 uppercase">Step 1 • 08:00 AM</span>
+            <h4 class="text-sm font-bold text-slate-900 mt-1">Scheduled Fetcher</h4>
+            <p class="text-xs text-slate-600 mt-1">A Python/Node cron script checks CBDT, CBIC, GSTN advisories, ICAI announcements, and MCA circulars for new entries.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+            <span class="text-[11px] font-bold text-teal-600 uppercase">Step 2 • 08:02 AM</span>
+            <h4 class="text-sm font-bold text-slate-900 mt-1">AI Applicability Parser</h4>
+            <p class="text-xs text-slate-600 mt-1">Extracts Notification No., Effective Date, Who It Applies To, and 1-line CA action point into clean JSON.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+            <span class="text-[11px] font-bold text-violet-600 uppercase">Step 3 • 08:03 AM</span>
+            <h4 class="text-sm font-bold text-slate-900 mt-1">Auto-Publish JSON</h4>
+            <p class="text-xs text-slate-600 mt-1">Commits updated <code class="text-[11px] bg-slate-200 px-1 rounded">updates.json</code> to your repo; your website fetches it live with zero server cost.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+            <span class="text-[11px] font-bold text-amber-600 uppercase">Step 4 • 08:05 AM</span>
+            <h4 class="text-sm font-bold text-slate-900 mt-1">WhatsApp / Email Alert</h4>
+            <p class="text-xs text-slate-600 mt-1">Sends a daily morning digest to your firm's WhatsApp/Telegram channel whenever a high-impact circular drops.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Detail Modal -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="sticky top-0 bg-white border-b border-slate-100 px-5 py-4 flex items-start justify-between gap-3">
+        <div>
+          <div id="modalBadges" class="flex flex-wrap items-center gap-1.5 mb-1.5"></div>
+          <h3 id="modalTitle" class="text-lg font-bold text-slate-900 leading-snug"></h3>
+        </div>
+        <button id="closeDetailModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" aria-label="Close details">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+            <p class="text-[11px] font-semibold uppercase text-slate-500">Reference &amp; Issue Date</p>
+            <p id="modalRef" class="text-sm font-semibold text-slate-900 mt-0.5"></p>
+            <p id="modalIssued" class="text-xs text-slate-500 mt-0.5"></p>
+          </div>
+          <div class="rounded-xl bg-amber-50/70 border border-amber-200 p-3">
+            <p class="text-[11px] font-semibold uppercase text-amber-800">Effective / Applicability Date</p>
+            <p id="modalEffective" class="text-sm font-bold text-amber-950 mt-0.5"></p>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Who It Applies To</h4>
+          <p id="modalAppliesTo" class="text-sm text-slate-800 bg-slate-50 rounded-xl p-3 border border-slate-200"></p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Regulatory Summary</h4>
+          <p id="modalSummary" class="text-sm text-slate-700 leading-relaxed"></p>
+        </div>
+
+        <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3.5">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-800 flex items-center gap-1.5 mb-1">
+            <i data-lucide="check-square" class="w-3.5 h-3.5"></i> CA Compliance Action Point
+          </h4>
+          <p id="modalAction" class="text-sm text-emerald-950 leading-relaxed"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="copySummaryBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Copy Client Brief</span>
+            </button>
+            <a id="modalWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+              <span>Share on WhatsApp</span>
+            </a>
+          </div>
+          <a id="modalSourceLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+            <span>Open Official Source</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Custom Update Modal -->
+  <div id="addModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">Log a New Regulatory Update</h3>
+        <button id="closeAddModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" aria-label="Close form">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="addUpdateForm" class="p-5 space-y-3.5">
+        <div>
+          <label for="newTitle" class="block text-xs font-semibold text-slate-700 mb-1">Update Headline *</label>
+          <input id="newTitle" type="text" required placeholder="e.g., CBDT Circular on TDS Lower Deduction Certificate" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-blue-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="newCategory" class="block text-xs font-semibold text-slate-700 mb-1">Category *</label>
+            <select id="newCategory" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white outline-none focus:border-blue-500">
+              <option value="GST">GST</option>
+              <option value="Income Tax">Income Tax</option>
+              <option value="CA Tech & ICAI">CA Tech &amp; ICAI</option>
+              <option value="MCA">MCA</option>
+            </select>
+          </div>
+          <div>
+            <label for="newTimeline" class="block text-xs font-semibold text-slate-700 mb-1">Timeline Status *</label>
+            <select id="newTimeline" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white outline-none focus:border-blue-500">
+              <option value="Latest">Latest / Active</option>
+              <option value="Future">Upcoming / Future</option>
+              <option value="Older">Older Update</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="newRef" class="block text-xs font-semibold text-slate-700 mb-1">Notification / Circular No.</label>
+            <input id="newRef" type="text" placeholder="e.g., Notification No. 01/2027" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-blue-500" />
+          </div>
+          <div>
+            <label for="newEffective" class="block text-xs font-semibold text-slate-700 mb-1">Effective Date *</label>
+            <input id="newEffective" type="text" required placeholder="e.g., 01 Jan 2027" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-blue-500" />
+          </div>
+        </div>
+        <div>
+          <label for="newAppliesTo" class="block text-xs font-semibold text-slate-700 mb-1">Applicability (Who It Applies To) *</label>
+          <input id="newAppliesTo" type="text" required placeholder="e.g., Taxpayers with AATO above ₹5 Crore" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-blue-500" />
+        </div>
+        <div>
+          <label for="newSummary" class="block text-xs font-semibold text-slate-700 mb-1">Key Summary &amp; Action Point *</label>
+          <textarea id="newSummary" rows="3" required placeholder="Brief summary of the amendment and compliance action..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-blue-500 resize-none"></textarea>
+        </div>
+        <div>
+          <label for="newUrl" class="block text-xs font-semibold text-slate-700 mb-1">Official Source URL (Optional)</label>
+          <input id="newUrl" type="url" placeholder="https://www.incometaxindia.gov.in/..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-blue-500" />
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="cancelAddBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">Save Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg border border-slate-700">
+    <i data-lucide="check-circle" class="w-4 h-4 text-teal-400 shrink-0"></i>
+    <span id="toastMessage"></span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // GROUNDED REGULATORY DATASET (Verified Jan 2027 & Upcoming 2027 Rollouts)
+    // =========================================================================
+    const INITIAL_UPDATES = [
+      {
+        id: 'IT-01',
+        category: 'Income Tax',
+        timeline: 'Latest',
+        title: 'Form No. 167 Notified for Crypto-Asset Transaction Reporting',
+        refNo: 'Sec 509, Income-tax Act, 2025 & Rule 243, Rules 2026',
+        issueDate: '2026-12-29',
+        issueLabel: '29 Dec 2026',
+        effectiveDate: '2026-12-14',
+        effectiveLabel: 'Effective 14 Dec 2026 (Annual due: 31 May)',
+        appliesTo: 'Reporting entities / VASPs handling crypto-asset transactions',
+        summary: 'CBDT (Directorate of Income Tax — Systems) notified the procedure for registration and annual submission of crypto-asset transaction statements in Form No. 167 under Section 509 of the Income-tax Act, 2025.',
+        actionPoint: 'Register eligible crypto reporting entities on the Reporting Portal and set calendar reminders for the 31 May annual filing deadline.',
+        riskNote: 'Non-registration or delayed Form 167 filing attracts per-day statutory penalties under the Income-tax Act, 2025 reporting framework.',
+        sourceName: 'Income Tax e-Filing Portal',
+        sourceUrl: 'https://www.incometax.gov.in/iec/foportal/latest-news',
+        keywords: ['crypto', 'form 167', 'section 509', 'rule 243', 'cbdt', 'vda', 'reporting']
+      },
+      {
+        id: 'IT-02',
+        category: 'Income Tax',
+        timeline: 'Latest',
+        title: 'Form No. 166 Notified for Statement of Reportable Account',
+        refNo: 'Sec 508, Income-tax Act, 2025 & Rule 239, Rules 2026',
+        issueDate: '2026-12-29',
+        issueLabel: '29 Dec 2026',
+        effectiveDate: '2026-12-29',
+        effectiveLabel: 'Annual by 31 May (CY 2025 & prior remain Form 61B)',
+        appliesTo: 'Reporting Financial Institutions filing FATCA / CRS reportable accounts',
+        summary: 'CBDT notified registration and submission procedures for Form No. 166 replacing Form 61B prospectively under the Income-tax Act, 2025. Reporting for CY 2025 and earlier years continues under Form 61B.',
+        actionPoint: 'Segregate CY 2025 (Form 61B) vs. CY 2026+ (Form 166) compliance checklists for financial-sector clients.',
+        riskNote: 'Filing under the wrong form schema across transition years can trigger automated defective-statement notices.',
+        sourceName: 'Income Tax e-Filing Portal',
+        sourceUrl: 'https://www.incometax.gov.in/iec/foportal/latest-news',
+        keywords: ['form 166', 'form 61b', 'section 508', 'rule 239', 'reportable account', 'cbdt']
+      },
+      {
+        id: 'GST-01',
+        category: 'GST',
+        timeline: 'Latest',
+        title: 'Mandatory e-Invoicing for RCM Self-Invoices (RCMDOM & RCMIMP)',
+        refNo: 'Notification No. 05/2026-Central Tax & GSTN Advisory',
+        issueDate: '2026-11-17',
+        issueLabel: '17 Nov 2026',
+        effectiveDate: '2027-01-01',
+        effectiveLabel: 'Effective Today (01 Jan 2027)',
+        appliesTo: 'E-invoicing taxpayers (AATO ≥ ₹5 Crore) with RCM supplies',
+        summary: 'Taxpayers under the e-invoicing mandate must compulsorily generate IRNs on IRPs for Reverse Charge Mechanism self-invoices covering domestic supplies from unregistered vendors (RCMDOM) and import of services (RCMIMP).',
+        actionPoint: 'Verify client ERP / Tally / GSP integration for RCMDOM & RCMIMP document types immediately for all 2027 RCM invoices.',
+        riskNote: 'RCM self-invoices without a valid IRN are treated as invalid tax documents, jeopardising ITC eligibility and inviting Sec 122 penalties.',
+        sourceName: 'GSTN Advisories & Releases',
+        sourceUrl: 'https://services.gst.gov.in/advisoryandreleases',
+        keywords: ['rcm', 'rcmdom', 'rcmimp', 'e-invoice', 'einvoicing', 'irn', '2027', 'future', 'upcoming']
+      },
+      {
+        id: 'GST-02',
+        category: 'GST',
+        timeline: 'Latest',
+        title: 'Revised E-Way Bill & Consolidated E-Way Bill Numbering Formats',
+        refNo: 'GSTN Technical Advisory (04 Nov 2026)',
+        issueDate: '2026-11-04',
+        issueLabel: '04 Nov 2026',
+        effectiveDate: '2027-01-01',
+        effectiveLabel: 'Effective Today (01 Jan 2027)',
+        appliesTo: 'All GST taxpayers, transporters, and ERP/API software integrators',
+        summary: 'Due to high E-Way Bill generation volumes exhausting existing numbering capacity, GSTN is rolling out revised numbering formats for both standard and consolidated E-Way Bills starting 1 January 2027.',
+        actionPoint: 'Confirm client billing/logistics software does not hard-code old E-Way Bill number lengths or regex validations.',
+        riskNote: 'Outdated ERP field validations can halt goods dispatch at warehouse gates if new EWB numbers are rejected.',
+        sourceName: 'GSTN Portal Advisory #687',
+        sourceUrl: 'https://services.gst.gov.in/services/advisoryandreleases/read/687',
+        keywords: ['eway', 'e-way bill', 'numbering', 'format', 'erp', '2027', 'future', 'upcoming']
+      },
+      {
+        id: 'GST-03',
+        category: 'GST',
+        timeline: 'Future',
+        title: 'Rule 86A Hearing Workflow, 1/60th Capital Goods ITC Refunds & Auto-Suspension',
+        refNo: 'CBIC Notification No. 05/2026-Central Tax',
+        issueDate: '2026-10-26',
+        issueLabel: '26 Oct 2026',
+        effectiveDate: '2027-04-01',
+        effectiveLabel: 'Effective 01 Apr 2027 (FY 2027–28)',
+        appliesTo: 'Registered taxpayers facing Rule 86A blocks, zero-rated/IDS refund claimants & return defaulters',
+        summary: 'Three major changes activate on 1 April 2027: structured objection & personal hearing before Rule 86A ITC blocking final orders; capital goods ITC entering Rule 89(4)/(5) refund formulas at 1/60th per month; and system-driven auto-suspension with revised DRC-01/01A/07 forms.',
+        actionPoint: 'Update purchase registers for FY 2027–28 to segregate capital goods ITC clearly and brief clients on timely return filing to avoid auto-suspension.',
+        riskNote: 'Unsegregated capital goods ITC will distort refund calculations, and consecutive return delays can trigger automated GSTIN suspension.',
+        sourceName: 'CBIC Tax Information Portal',
+        sourceUrl: 'https://taxinformation.cbic.gov.in/',
+        keywords: ['rule 86a', 'itc', 'capital goods', 'refund', 'rule 89', 'auto-suspension', 'drc-01', 'april 2027', 'future']
+      },
+      {
+        id: 'MCA-01',
+        category: 'MCA',
+        timeline: 'Future',
+        title: 'Ind AS 118 Notified — Replaces Ind AS 1 with New P&L Structure',
+        refNo: 'MCA Notification G.S.R. 1068(E) dated 16 Dec 2026',
+        issueDate: '2026-12-21',
+        issueLabel: '21 Dec 2026',
+        effectiveDate: '2027-04-01',
+        effectiveLabel: 'Effective 01 Apr 2027 (FY 2027–28)',
+        appliesTo: 'Companies reporting under Indian Accounting Standards (Ind AS)',
+        summary: 'MCA notified Ind AS 118 replacing Ind AS 1 from 1 April 2027, introducing five defined P&L categories, a mandatory operating profit subtotal, and Management-defined Performance Measure (MPM) reconciliation disclosures.',
+        actionPoint: 'Begin chart-of-accounts mapping and financial statement template redesign for Ind AS corporate audit clients during Q4 FY 2026–27.',
+        riskNote: 'Improper classification of operating vs. investing/financing items or missing MPM notes will require audit qualifications.',
+        sourceName: 'MCA Updates Tracker',
+        sourceUrl: 'https://www.corplawupdates.in/category/mca',
+        keywords: ['ind as 118', 'ind as 1', 'mca', 'p&l', 'financial statements', '2027', 'future']
+      },
+      {
+        id: 'TECH-01',
+        category: 'CA Tech & ICAI',
+        timeline: 'Latest',
+        title: 'ICAI Peer Review Guidelines 2026, Phase IV Mandates & Draft MEF Panel 2026-27',
+        refNo: 'ICAI Announcements (24 & 28 Dec 2026)',
+        issueDate: '2026-12-28',
+        issueLabel: '28 Dec 2026',
+        effectiveDate: '2026-12-28',
+        effectiveLabel: 'Active Immediately (Check MEF Panel)',
+        appliesTo: 'Practising CA firms, Peer Reviewers & Bank Branch Audit applicants',
+        summary: 'ICAI released updated Peer Review Guidelines 2026, Phase IV Peer Review Mandate details, and the Draft Bank Branch Auditors’ Panel (MEF) for 2026–27 for member verification.',
+        actionPoint: 'Verify your firm’s MEF 2026–27 draft panel status immediately and check whether your practice unit falls under Phase IV Peer Review.',
+        riskNote: 'Missing the MEF discrepancy window or lapsing Peer Review validity can disqualify the firm from bank branch audits.',
+        sourceName: 'ICAI Official Announcements',
+        sourceUrl: 'https://www.icai.org/category/announcements',
+        keywords: ['icai', 'peer review', 'phase iv', 'mef', 'bank audit', 'practice']
+      },
+      {
+        id: 'TECH-02',
+        category: 'CA Tech & ICAI',
+        timeline: 'Latest',
+        title: 'CA Tech Alert: ERP & GSP API Patch Required for RCM IRN & EWB Format',
+        refNo: 'GSTN Technical Advisories (Nov 2026)',
+        issueDate: '2026-11-17',
+        issueLabel: '17 Nov 2026',
+        effectiveDate: '2027-01-01',
+        effectiveLabel: 'Cutover Today (01 Jan 2027)',
+        appliesTo: 'CA practices & client IT teams running Tally, SAP, Zoho Books, or custom GSP APIs',
+        summary: 'Accounting software and API connectors must support RCMDOM/RCMIMP e-Invoice JSON payloads and expanded E-Way Bill numbering schemas from 1 January 2027 to prevent dispatch or filing failures.',
+        actionPoint: 'Run a patch-verification check with your top GST clients today to confirm their accounting utility is updated to the latest release.',
+        riskNote: 'Unpatched GSP connectors will return JSON schema errors during live billing and E-Way Bill generation.',
+        sourceName: 'GSTN Technical Advisories',
+        sourceUrl: 'https://services.gst.gov.in/services/advisoryandreleases/read/687',
+        keywords: ['erp', 'tally', 'sap', 'api', 'gsp', 'ca tech', 'software', 'rcm', 'ewb', '2027']
+      },
+      {
+        id: 'GST-04',
+        category: 'GST',
+        timeline: 'Latest',
+        title: 'System-Based Electronic Cancellation of GST Registration (Amended Rule 20)',
+        refNo: 'CBIC Notification No. 08/2026-Central Tax',
+        issueDate: '2026-11-25',
+        issueLabel: '25 Nov 2026',
+        effectiveDate: '2026-12-01',
+        effectiveLabel: 'Active since 01 Dec 2026',
+        appliesTo: 'Taxpayers applying for voluntary cancellation in Form GST REG-16',
+        summary: 'Amends Rule 20 of the CGST Rules, 2017 to enable system-based electronic cancellation of GST registration once prescribed return-filing and tax-payment requirements are met; GSTR-10 remains due within 90 days.',
+        actionPoint: 'Clear all pending returns and tax liabilities before submitting REG-16 to trigger faster automated cancellation without officer delays.',
+        riskNote: 'Forgetting GSTR-10 within 3 months of cancellation still attracts late fees up to ₹10,000 under CGST/SGST.',
+        sourceName: 'CBIC Tax Information Portal',
+        sourceUrl: 'https://taxinformation.cbic.gov.in/',
+        keywords: ['rule 20', 'reg-16', 'cancellation', 'gstr-10', 'cbic', '08/2026']
+      },
+      {
+        id: 'GST-05',
+        category: 'GST',
+        timeline: 'Latest',
+        title: 'Overhauled Form GST RFD-01 & Two New Refund Categories',
+        refNo: 'Notification No. 05/2026-CT & GSTN Advisory #691',
+        issueDate: '2026-11-28',
+        issueLabel: '28 Nov 2026',
+        effectiveDate: '2026-12-01',
+        effectiveLabel: 'Active since 01 Dec 2026',
+        appliesTo: 'Exporters, merchant exporter suppliers & GST refund applicants',
+        summary: 'Enhances Form GST RFD-01 with individual statement validations and adds two refund categories: supplies to merchant exporters, and additional IGST paid on upward export price revision. Unsubmitted drafts as of 1 Dec 2026 were reset.',
+        actionPoint: 'Re-initiate any saved RFD-01 drafts that lacked an ARN before 1 Dec 2026 and validate each statement row against the new schema.',
+        riskNote: 'Row-level statement mismatches will block ARN generation and delay working-capital refund disbursements.',
+        sourceName: 'GSTN Portal Advisory #691',
+        sourceUrl: 'https://services.gst.gov.in/services/advisoryandreleases/read/691',
+        keywords: ['rfd-01', 'refund', 'merchant exporter', 'igst', 'export', 'gstn']
+      },
+      {
+        id: 'IT-03',
+        category: 'Income Tax',
+        timeline: 'Latest',
+        title: 'Income-tax (Twelfth Amendment) Rules, 2026 — Forms 173C & 173D',
+        refNo: 'CBDT Notification No. 167/2026 (Rules 281C & 281D)',
+        issueDate: '2026-12-16',
+        issueLabel: '16 Dec 2026',
+        effectiveDate: '2026-12-14',
+        effectiveLabel: 'Effective from Gazette Publication (14 Dec 2026)',
+        appliesTo: 'Foreign companies claiming tax exemption & specified data centres',
+        summary: 'Inserts Rules 281C and 281D along with Forms 173C and 173D under the Income-tax Act, 2025 for mandatory annual reporting by eligible foreign companies and specified data centres.',
+        actionPoint: 'Identify international corporate clients operating data centres or claiming statutory exemptions and onboard Forms 173C/173D into annual compliance trackers.',
+        riskNote: 'Failure to submit Forms 173C/173D on time can result in denial of statutory tax exemption benefits.',
+        sourceName: 'Income Tax e-Filing Portal',
+        sourceUrl: 'https://www.incometax.gov.in/iec/foportal/latest-news',
+        keywords: ['form 173c', 'form 173d', 'rule 281c', 'foreign company', 'data centre', '167/2026']
+      },
+      {
+        id: 'IT-04',
+        category: 'Income Tax',
+        timeline: 'Latest',
+        title: 'Revised Rule 75 — Double Taxation Relief & Residence Verification',
+        refNo: 'CBDT Notification No. 161/2026 (G.S.R. 1032(E))',
+        issueDate: '2026-12-04',
+        issueLabel: '04 Dec 2026',
+        effectiveDate: '2026-12-04',
+        effectiveLabel: 'Effective from Gazette Publication (04 Dec 2026)',
+        appliesTo: 'Non-resident assessees claiming DTAA relief under Sec 159(1)/(2)',
+        summary: 'Substitutes Rule 75 in the Income-tax Rules, 2026 detailing documentation, commercial rationale disclosures, and certified statements required from non-residents claiming treaty relief.',
+        actionPoint: 'Collect updated commercial rationale, residence control statements, and accountant certifications for non-resident DTAA clients.',
+        riskNote: 'Incomplete Rule 75 documentation can lead to treaty benefit denial and higher domestic withholding tax demands.',
+        sourceName: 'Income Tax India Notification PDF',
+        sourceUrl: 'https://www.incometaxindia.gov.in/documents/d/guest/notification-no-161-2026-1-pdf',
+        keywords: ['rule 75', 'dtaa', 'non-resident', 'section 159', '161/2026', 'double taxation']
+      },
+      {
+        id: 'MCA-02',
+        category: 'MCA',
+        timeline: 'Future',
+        title: 'MCA Annual Filing Extension (FY 2025-26): MGT-7/7A Extended to 31 Jan 2027',
+        refNo: 'MCA General Circulars No. 05/2026 & 06/2026',
+        issueDate: '2026-10-27',
+        issueLabel: '27 Oct 2026',
+        effectiveDate: '2027-01-31',
+        effectiveLabel: 'MGT-7/7A Due: 31 Jan 2027 (AOC-4/CRA-4 closed 31 Dec 2026)',
+        appliesTo: 'Companies filing FY 2025–26 ROC annual returns & financial statements',
+        summary: 'MCA relaxed additional fees for FY 2025–26 annual filings, extending Form MGT-7/7A to 31 January 2027 (while the extended window for AOC-4 and CRA-4 XBRL closed on 31 December 2026).',
+        actionPoint: 'Prioritise pending MGT-7/7A filings well before 31 Jan 2027 to avoid ₹100/day back-dated additional ROC fees.',
+        riskNote: 'Missing the 31 Jan 2027 relaxation window re-activates full additional fees calculated from the original statutory due date.',
+        sourceName: 'MCA Circulars Tracker',
+        sourceUrl: 'https://www.corplawupdates.in/category/mca',
+        keywords: ['aoc-4', 'mgt-7', 'cra-4', 'mca', 'roc', 'due date', 'extension', 'annual filing', '2027']
+      },
+      {
+        id: 'GST-06',
+        category: 'GST',
+        timeline: 'Older',
+        title: 'Revised Form GST REG-01, Rule 19 Amendment OTP (3-Day Window) & Metro Rail EWB',
+        refNo: 'Notification No. 05/2026-CT & Circular No. 257/03/2026-GST',
+        issueDate: '2026-11-01',
+        issueLabel: '01 Nov 2026',
+        effectiveDate: '2026-11-01',
+        effectiveLabel: 'Effective since 01 Nov 2026',
+        appliesTo: 'New GST applicants (OPC / SEZ), REG-14 amendment filers & Metro Rail transporters',
+        summary: 'Streamlined REG-01 with OPC constitution and SEZ Entity ID, mandated 3-day OTP verification for Primary Signatory & Promoter on REG-14 amendments (PAN/DIN/CIN validated online), and added Metro Rail under Rule 138(2A) for E-Way Bills.',
+        actionPoint: 'Ensure client mobile numbers & emails of Primary Authorised Signatory and one Promoter/Director are active before submitting REG-14.',
+        riskNote: 'Unverified REG-14 OTPs within 3 days automatically lapse the amendment application, requiring fresh filing.',
+        sourceName: 'GSTN Portal Advisory #682',
+        sourceUrl: 'https://services.gst.gov.in/services/advisoryandreleases/read/682',
+        keywords: ['reg-01', 'reg-14', 'otp', 'rule 19', 'metro rail', 'opc', 'older', 'november']
+      },
+      {
+        id: 'TECH-03',
+        category: 'CA Tech & ICAI',
+        timeline: 'Older',
+        title: 'ICAI Advanced ICITSS (CBT) & DAAB Digital Assurance Framework Updates',
+        refNo: 'ICAI Notification (14 Nov 2026) & DAAB',
+        issueDate: '2026-11-14',
+        issueLabel: '14 Nov 2026',
+        effectiveDate: '2026-11-14',
+        effectiveLabel: 'Effective Nov 2026 onwards',
+        appliesTo: 'CA members, audit teams & students building IT/cyber assurance capabilities',
+        summary: 'ICAI updated Computer-Based Mode (CBT) Advanced IT Test schedules alongside Digital Accounting & Assurance Board (DAAB) resources on digital trust, cyber resilience, and automated audit tooling.',
+        actionPoint: 'Review DAAB digital assurance resources for audit trail & cyber-resilience client engagements.',
+        riskNote: 'Lack of documented digital-trail verification procedures increases exposure during ICAI Peer Review inspections.',
+        sourceName: 'DAAB ICAI Portal',
+        sourceUrl: 'https://daab.icai.org/events/dxfs-2026/gallery',
+        keywords: ['daab', 'icitss', 'cbt', 'digital trust', 'cyber', 'icai', 'older', 'november']
+      },
+      {
+        id: 'IT-05',
+        category: 'Income Tax',
+        timeline: 'Older',
+        title: 'Tax Audit Report (Sec 44AB) Specified Date Extended to 21 Oct 2026 for AY 2026-27',
+        refNo: 'CBDT Circular No. 07/2026',
+        issueDate: '2026-09-28',
+        issueLabel: '28 Sep 2026',
+        effectiveDate: '2026-10-21',
+        effectiveLabel: 'Extended Due Date: 21 Oct 2026 (Completed)',
+        appliesTo: 'Assessees liable for tax audit under Sec 44AB (Income-tax Act, 1961) for PY 2025–26',
+        summary: 'CBDT extended the specified date for furnishing Tax Audit Reports for Assessment Year 2026–27 (Previous Year 2025–26) to 21 October 2026.',
+        actionPoint: 'Reference this circular when verifying late-fee or belated-filing applicability for AY 2026–27 tax audit cases.',
+        riskNote: 'Audit reports filed after 21 Oct 2026 remain exposed to Sec 271B penalty proceedings unless reasonable cause is established.',
+        sourceName: 'CBDT Circular 07/2026 PDF',
+        sourceUrl: 'https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-09/Circular-7-2026.pdf',
+        keywords: ['44ab', 'tax audit', 'circular 07/2026', 'ay 2026-27', 'older', 'september', 'october']
+      }
+    ];
+
+    // =========================================================================
+    // CLIENT-TYPE TAGGING & STATUTORY DUE-DATE CALENDAR DATA
+    // =========================================================================
+    const CLIENT_TYPE_MAP = {
+      'IT-01': ['Corporate / Ind AS', 'SME / MSME'],
+      'IT-02': ['Corporate / Ind AS', 'Non-Residents'],
+      'GST-01': ['SME / MSME', 'Corporate / Ind AS', 'Exporters'],
+      'GST-02': ['SME / MSME', 'Corporate / Ind AS', 'Exporters'],
+      'GST-03': ['SME / MSME', 'Exporters', 'Corporate / Ind AS'],
+      'MCA-01': ['Corporate / Ind AS', 'Audit Firms'],
+      'TECH-01': ['Audit Firms'],
+      'TECH-02': ['SME / MSME', 'Corporate / Ind AS', 'Audit Firms'],
+      'GST-04': ['SME / MSME'],
+      'GST-05': ['Exporters', 'SME / MSME'],
+      'IT-03': ['Non-Residents', 'Corporate / Ind AS'],
+      'IT-04': ['Non-Residents'],
+      'MCA-02': ['Corporate / Ind AS', 'SME / MSME', 'Audit Firms'],
+      'GST-06': ['SME / MSME', 'Exporters'],
+      'TECH-03': ['Audit Firms'],
+      'IT-05': ['SME / MSME', 'Corporate / Ind AS', 'Audit Firms']
+    };
+
+    const COMPLIANCE_DEADLINES = [
+      {
+        id: 'CAL-01',
+        dueDate: '2027-01-01',
+        dueLabel: '01 Jan 2027',
+        category: 'GST',
+        title: 'RCM e-Invoicing (RCMDOM/RCMIMP) & New E-Way Bill Format Cutover',
+        appliesTo: 'E-invoicing taxpayers (AATO ≥ ₹5 Cr) & all EWB users',
+        action: 'Verify ERP/Tally/GSP patches are live before generating RCM self-invoices or E-Way Bills.',
+        relatedUpdateId: 'GST-01'
+      },
+      {
+        id: 'CAL-02',
+        dueDate: '2027-01-11',
+        dueLabel: '11 Jan 2027',
+        category: 'GST',
+        title: 'GSTR-1 Monthly Filing (Dec 2026 Tax Period)',
+        appliesTo: 'Regular monthly GST taxpayers',
+        action: 'Reconcile outward supplies, credit notes, and RCM self-invoice records before filing.',
+        relatedUpdateId: null
+      },
+      {
+        id: 'CAL-03',
+        dueDate: '2027-01-20',
+        dueLabel: '20 Jan 2027',
+        category: 'GST',
+        title: 'GSTR-3B Monthly Return & Tax Payment (Dec 2026)',
+        appliesTo: 'Regular monthly GST taxpayers',
+        action: 'Match GSTR-2B ITC and discharge RCM cash liabilities accurately.',
+        relatedUpdateId: null
+      },
+      {
+        id: 'CAL-04',
+        dueDate: '2027-01-31',
+        dueLabel: '31 Jan 2027',
+        category: 'MCA',
+        title: 'Extended Due Date: MCA Form MGT-7 / MGT-7A (FY 2025–26)',
+        appliesTo: 'All Companies & OPCs filing ROC Annual Return',
+        action: 'Complete shareholding & directorship verification and file without additional ROC fees.',
+        relatedUpdateId: 'MCA-02'
+      },
+      {
+        id: 'CAL-05',
+        dueDate: '2027-03-15',
+        dueLabel: '15 Mar 2027',
+        category: 'Income Tax',
+        title: '4th & Final Installment of Advance Tax (100%) — FY 2026–27',
+        appliesTo: 'All taxpayers with estimated tax liability ≥ ₹10,000 (incl. 44AD/44ADA)',
+        action: 'Review YTD profitability and capital gains to avoid Sec 234B/234C interest.',
+        relatedUpdateId: null
+      },
+      {
+        id: 'CAL-06',
+        dueDate: '2027-04-01',
+        dueLabel: '01 Apr 2027',
+        category: 'MCA',
+        title: 'Ind AS 118 Effective Date (Replaces Ind AS 1)',
+        appliesTo: 'Ind AS reporting corporates & statutory auditors',
+        action: 'Roll out revised P&L categories, operating profit subtotal, and MPM disclosures for FY 2027–28.',
+        relatedUpdateId: 'MCA-01'
+      },
+      {
+        id: 'CAL-07',
+        dueDate: '2027-04-01',
+        dueLabel: '01 Apr 2027',
+        category: 'GST',
+        title: 'Rule 86A Hearing Workflow, 1/60th Cap-Goods ITC Refund & Auto-Suspension',
+        appliesTo: 'GST registered taxpayers, exporters & IDS refund claimants',
+        action: 'Segregate capital goods ITC in FY 2027–28 books and enforce strict timely return filing.',
+        relatedUpdateId: 'GST-03'
+      },
+      {
+        id: 'CAL-08',
+        dueDate: '2027-05-31',
+        dueLabel: '31 May 2027',
+        category: 'Income Tax',
+        title: 'Annual Filing: Form 167 (Crypto-Assets) & Form 166 (Reportable Accounts)',
+        appliesTo: 'Crypto VASPs / Reporting Entities & Reporting Financial Institutions',
+        action: 'Ensure portal registration is completed and annual statements are validated before 31 May.',
+        relatedUpdateId: 'IT-01'
+      }
+    ];
+
+    // =========================================================================
+    // VERIFIED OFFICIAL SOURCES DIRECTORY
+    // =========================================================================
+    const OFFICIAL_SOURCES = [
+      {
+        name: 'Income Tax e-Filing — Latest News & e-Campaigns',
+        category: 'Income Tax',
+        frequency: 'Check Daily',
+        url: 'https://www.incometax.gov.in/iec/foportal/latest-news',
+        whatToCheck: 'Daily CBDT notifications, new forms (166, 167, 173C/D), portal utilities, and filing advisories.'
+      },
+      {
+        name: 'CBDT / Income Tax India — Circulars & Notifications',
+        category: 'Income Tax',
+        frequency: 'Check Daily',
+        url: 'https://www.incometaxindia.gov.in/circulars',
+        whatToCheck: 'Official Gazette notifications, Income-tax Act 2025 rules, circulars, and due-date extensions.'
+      },
+      {
+        name: 'CBIC Tax Information Portal',
+        category: 'GST',
+        frequency: 'Check Daily',
+        url: 'https://taxinformation.cbic.gov.in/',
+        whatToCheck: 'Central Tax & Rate notifications, CGST Rule amendments, corrigenda, and statutory orders.'
+      },
+      {
+        name: 'GSTN Portal — Advisories & Releases',
+        category: 'GST',
+        frequency: 'Check Daily',
+        url: 'https://services.gst.gov.in/advisoryandreleases',
+        whatToCheck: 'Live GST portal UI/API changes, RCM e-Invoicing rollouts, E-Way Bill formats, and RFD-01 updates.'
+      },
+      {
+        name: 'GST Council — CGST Circulars & Meetings',
+        category: 'GST',
+        frequency: 'Check Weekly',
+        url: 'https://www.gstcouncil.gov.in/cgst-circulars',
+        whatToCheck: 'Clarificatory GST circulars, Council meeting press releases, and monthly GST newsletters.'
+      },
+      {
+        name: 'CBIC GST Official Portal',
+        category: 'GST',
+        frequency: 'Check Weekly',
+        url: 'https://cbic-gst.gov.in/',
+        whatToCheck: 'Consolidated GST Acts, CBIC Mitra helpdesk updates, and HSN/Cess notifications.'
+      },
+      {
+        name: 'ICAI Official Announcements',
+        category: 'CA Tech & ICAI',
+        frequency: 'Check Daily',
+        url: 'https://www.icai.org/category/announcements',
+        whatToCheck: 'Peer Review mandates, MEF bank audit panels, accounting/auditing standards, and member alerts.'
+      },
+      {
+        name: 'ICAI Digital Accounting & Assurance Board (DAAB)',
+        category: 'CA Tech & ICAI',
+        frequency: 'Check Weekly',
+        url: 'https://daab.icai.org/events/dxfs-2026/gallery',
+        whatToCheck: 'CA tech conferences, AI & digital assurance guidance, cyber resilience, and forensic IT updates.'
+      },
+      {
+        name: 'MCA Updates & Circulars Tracker',
+        category: 'MCA',
+        frequency: 'Check Daily',
+        url: 'https://www.corplawupdates.in/category/mca',
+        whatToCheck: 'ROC annual filing extensions (AOC-4, MGT-7, CRA-4), Ind AS notifications, and CSR/Companies Act rules.'
+      }
+    ];
+
+    // =========================================================================
+    // WEBSITE AUTO-UPDATE PLAYBOOK SUGGESTIONS
+    // =========================================================================
+    const PLAYBOOK_ITEMS = [
+      {
+        id: 'pb-1',
+        badge: 'Best Free Option',
+        title: '1. Scheduled Daily Fetcher via GitHub Actions (Cron)',
+        summary: 'Run a lightweight Python script (using BeautifulSoup / Playwright) every morning at 8:00 AM IST via GitHub Actions to check CBDT, CBIC, GSTN, and ICAI pages for new notifications.',
+        howItHelps: 'Automatically commits a fresh updates.json file to your site repository so your website stays current every single day with zero server hosting cost.'
+      },
+      {
+        id: 'pb-2',
+        badge: 'Low-Code / Fast',
+        title: '2. Google Alerts + RSS-to-JSON Automation (n8n / Make)',
+        summary: 'Create targeted Google Alerts for "CBDT Notification", "CBIC Central Tax Notification", "GSTN Advisory", and "ICAI Announcement" set to RSS feed output.',
+        howItHelps: 'Connect the RSS feeds into n8n or Make.com to append new items automatically into a Google Sheet or Supabase table that powers your website feed.'
+      },
+      {
+        id: 'pb-3',
+        badge: 'High Value for CAs',
+        title: '3. AI Applicability & Effective-Date Extractor',
+        summary: 'Pass each newly detected notification PDF or summary through an LLM prompt to extract four structured fields: Effective Date, Who It Applies To, Past vs. Future Status, and CA Action Point.',
+        howItHelps: 'Turns dense 15-page Gazette PDFs into 30-second scannable cards so CA professionals immediately know applicability without reading the full legal text first.'
+      },
+      {
+        id: 'pb-4',
+        badge: 'Official Trust',
+        title: '4. PIB Finance & e-Gazette Press Release Monitoring',
+        summary: 'Monitor Ministry of Finance press releases (PIB) and Gazette of India feeds alongside CBDT/CBIC portals.',
+        howItHelps: 'Catches major policy changes (like GST Council recommendations or Union Budget amendments) hours before portals update their secondary pages.'
+      },
+      {
+        id: 'pb-5',
+        badge: 'Daily Habit',
+        title: '5. Automated 8:30 AM WhatsApp / Telegram / Email Digest',
+        summary: 'Trigger a webhook whenever your daily JSON updates with new items, pushing a compact bullet digest with direct links back to your website.',
+        howItHelps: 'Ensures you and your team never miss a critical due-date extension or upcoming compliance cutover even on busy audit days.'
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let state = {
+      activeTab: 'feed',
+      category: 'All',
+      timeline: 'All',
+      clientType: 'All',
+      calendarCategory: 'All',
+      sourceCategory: 'All',
+      promptQuery: '',
+      savedOnly: false,
+      sortBy: 'newest',
+      isCleared: false,
+      updates: [...INITIAL_UPDATES],
+      bookmarks: new Set(),
+      playbookDone: new Set(),
+      expandedSummaries: new Set(),
+      activeDetailId: null
+    };
+
+    function getItemClientTypes(item) {
+      if (Array.isArray(item.clientTypes) && item.clientTypes.length) return item.clientTypes;
+      return CLIENT_TYPE_MAP[item.id] || ['SME / MSME', 'Corporate / Ind AS'];
+    }
+
+    // Build structured 5-point brief analysis covering all key aspects of each result
+    function buildBriefPoints(item) {
+      const impactText = item.riskNote || 'Review statutory applicability and update client compliance checklists to avoid late fees or procedural disallowances.';
+      return [
+        { label: 'Core Change', value: item.summary, icon: 'zap', color: 'text-blue-600' },
+        { label: 'Scope & Timeline', value: `${item.effectiveLabel} • Applies to: ${item.appliesTo}`, icon: 'calendar-clock', color: 'text-amber-600' },
+        { label: 'Authority / Ref', value: `${item.refNo} (Issued ${item.issueLabel})`, icon: 'landmark', color: 'text-slate-600' },
+        { label: 'Compliance Risk', value: impactText, icon: 'shield-alert', color: 'text-rose-600' },
+        { label: 'CA Action Step', value: item.actionPoint, icon: 'check-circle-2', color: 'text-emerald-600' }
+      ];
+    }
+
+    function formatBriefForCopy(item) {
+      const pts = buildBriefPoints(item);
+      return [
+        `📌 *${item.title}*`,
+        `[${item.category} | ${item.timeline === 'Future' ? 'Upcoming' : item.timeline === 'Older' ? 'Older' : 'Active'}]`,
+        ``,
+        `1. *Core Change:* ${pts[0].value}`,
+        `2. *Scope & Timeline:* ${pts[1].value}`,
+        `3. *Authority/Ref:* ${pts[2].value}`,
+        `4. *Compliance Risk:* ${pts[3].value}`,
+        `5. *CA Action Step:* ${pts[4].value}`,
+        ``,
+        `🔗 Source: ${item.sourceUrl}`
+      ].join('\n');
+    }
+
+    function getWhatsAppShareUrl(item) {
+      return `https://wa.me/?text=${encodeURIComponent(formatBriefForCopy(item))}`;
+    }
+
+    // Auto-loader for ./updates.json when hosted with a daily automation script
+    async function tryLoadLiveUpdatesJson() {
+      const statusEl = document.getElementById('dataSourceStatus');
+      try {
+        const res = await fetch('./updates.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('No external updates.json');
+        const liveData = await res.json();
+        if (Array.isArray(liveData) && liveData.length > 0) {
+          const customOnly = state.updates.filter(u => u.isCustom);
+          state.updates = [...customOnly, ...liveData];
+          if (statusEl) {
+            statusEl.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span><span>Live updates.json Synced</span>';
+            statusEl.className = 'inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200';
+          }
+          renderFeed();
+          showToast(`Synced ${liveData.length} live updates from updates.json`);
+        }
+      } catch (e) {
+        // Graceful fallback: built-in verified dataset remains active
+      }
+    }
+
+    function loadPersistedState() {
+      try {
+        const savedBookmarks = JSON.parse(localStorage.getItem('capulse_bookmarks') || '[]');
+        if (Array.isArray(savedBookmarks)) state.bookmarks = new Set(savedBookmarks);
+
+        const customUpdates = JSON.parse(localStorage.getItem('capulse_custom_updates') || '[]');
+        if (Array.isArray(customUpdates) && customUpdates.length) {
+          state.updates = [...customUpdates, ...INITIAL_UPDATES];
+        }
+
+        const pbDone = JSON.parse(localStorage.getItem('capulse_playbook') || '[]');
+        if (Array.isArray(pbDone)) state.playbookDone = new Set(pbDone);
+      } catch (e) {
+        // Storage unavailable in restricted environments; continue in memory
+      }
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem('capulse_bookmarks', JSON.stringify(Array.from(state.bookmarks)));
+        const customOnly = state.updates.filter(u => u.isCustom);
+        localStorage.setItem('capulse_custom_updates', JSON.stringify(customOnly));
+        localStorage.setItem('capulse_playbook', JSON.stringify(Array.from(state.playbookDone)));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    // =========================================================================
+    // INTELLIGENT PROMPT PARSER & FILTERING
+    // =========================================================================
+    function analyzePrompt(rawText) {
+      const text = (rawText || '').trim().toLowerCase();
+      if (!text) return { detectedCategory: null, detectedTimeline: null, tokens: [] };
+
+      let detectedCategory = null;
+      if (/\b(gst|cbic|gstn|e-way|eway|einvoice|e-invoice|rcm|rfd-01|reg-01|reg-16|rule 86a|itc)\b/.test(text)) {
+        detectedCategory = 'GST';
+      } else if (/\b(income tax|cbdt|itr|44ab|form 167|form 166|173c|rule 75|dtaa|crypto|direct tax)\b/.test(text)) {
+        detectedCategory = 'Income Tax';
+      } else if (/\b(icai|ca tech|tech|erp|tally|peer review|mef|daab|icitss|software)\b/.test(text)) {
+        detectedCategory = 'CA Tech & ICAI';
+      } else if (/\b(mca|roc|ind as|aoc-4|mgt-7|cra-4|companies act)\b/.test(text)) {
+        detectedCategory = 'MCA';
+      }
+
+      let detectedTimeline = null;
+      if (/\b(future|upcoming|next|april 2027|apr 2027|forthcoming)\b/.test(text)) {
+        detectedTimeline = 'Future';
+      } else if (/\b(older|old|past|previous|archive|history|september|sep|october|oct|november|nov)\b/.test(text)) {
+        detectedTimeline = 'Older';
+      } else if (/\b(latest|today|active|current|new|december|dec)\b/.test(text)) {
+        detectedTimeline = 'Latest';
+      }
+
+      const stopWords = new Set([
+        'show', 'get', 'me', 'the', 'for', 'and', 'from', 'to', 'of', 'in', 'on', 'all',
+        'updates', 'update', 'changes', 'change', 'about', 'what', 'are', 'is', 'please',
+        'find', 'older', 'old', 'past', 'previous', 'future', 'upcoming', 'latest', 'new',
+        'applicability', 'applicable', 'know', 'check', 'related', 'with'
+      ]);
+
+      const tokens = text
+        .replace(/[^a-z0-9\-\/ ]/g, ' ')
+        .split(/\s+/)
+        .filter(w => w.length >= 2 && !stopWords.has(w));
+
+      return { detectedCategory, detectedTimeline, tokens };
+    }
+
+    function getFilteredUpdates() {
+      if (state.isCleared) return [];
+
+      const { tokens } = analyzePrompt(state.promptQuery);
+
+      let list = state.updates.filter(item => {
+        if (state.category !== 'All' && item.category !== state.category) return false;
+        if (state.timeline !== 'All' && item.timeline !== state.timeline) return false;
+        if (state.clientType !== 'All' && !getItemClientTypes(item).includes(state.clientType)) return false;
+        if (state.savedOnly && !state.bookmarks.has(item.id)) return false;
+
+        if (tokens.length > 0) {
+          const haystack = [
+            item.title,
+            item.refNo,
+            item.category,
+            item.timeline,
+            item.issueLabel,
+            item.effectiveLabel,
+            item.appliesTo,
+            item.summary,
+            item.actionPoint,
+            ...(item.keywords || [])
+          ].join(' ').toLowerCase();
+
+          const hits = tokens.filter(t => haystack.includes(t)).length;
+          if (hits === 0) return false;
+        }
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (state.sortBy === 'oldest') return a.issueDate.localeCompare(b.issueDate);
+        if (state.sortBy === 'effective') return b.effectiveDate.localeCompare(a.effectiveDate);
+        return b.issueDate.localeCompare(a.issueDate);
+      });
+
+      return list;
+    }
+
+    // =========================================================================
+    // UI RENDERING HELPERS
+    // =========================================================================
+    function getCategoryStyle(cat) {
+      switch (cat) {
+        case 'GST':
+          return 'bg-teal-50 text-teal-800 border-teal-200';
+        case 'Income Tax':
+          return 'bg-blue-50 text-blue-800 border-blue-200';
+        case 'CA Tech & ICAI':
+          return 'bg-violet-50 text-violet-800 border-violet-200';
+        case 'MCA':
+          return 'bg-rose-50 text-rose-800 border-rose-200';
+        default:
+          return 'bg-slate-100 text-slate-700 border-slate-200';
+      }
+    }
+
+    function getTimelineStyle(tl) {
+      switch (tl) {
+        case 'Future':
+          return { cls: 'bg-amber-100 text-amber-900 border-amber-300', label: 'Upcoming / Future' };
+        case 'Older':
+          return { cls: 'bg-slate-100 text-slate-700 border-slate-300', label: 'Older Update' };
+        default:
+          return { cls: 'bg-emerald-100 text-emerald-900 border-emerald-300', label: 'Latest / Active' };
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toastMessage');
+      msgEl.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    function copyTextSafe(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Brief summary copied to clipboard!');
+      } catch (e) {
+        showToast('Unable to copy automatically.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // RENDER FUNCTIONS
+    // =========================================================================
+    function renderKPIsAndCounts() {
+      const total = state.updates.length;
+      const active = state.updates.filter(u => u.timeline === 'Latest').length;
+      const future = state.updates.filter(u => u.timeline === 'Future').length;
+      const saved = state.updates.filter(u => state.bookmarks.has(u.id)).length;
+
+      document.getElementById('kpiTotal').textContent = total;
+      document.getElementById('kpiActive').textContent = active;
+      document.getElementById('kpiFuture').textContent = future;
+      document.getElementById('kpiSaved').textContent = saved;
+
+      const counts = {
+        'All': total,
+        'GST': state.updates.filter(u => u.category === 'GST').length,
+        'Income Tax': state.updates.filter(u => u.category === 'Income Tax').length,
+        'CA Tech & ICAI': state.updates.filter(u => u.category === 'CA Tech & ICAI').length,
+        'MCA': state.updates.filter(u => u.category === 'MCA').length
+      };
+      document.querySelectorAll('[data-count]').forEach(el => {
+        const key = el.getAttribute('data-count');
+        el.textContent = counts[key] ?? 0;
+      });
+    }
+
+    function renderFilterButtons() {
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const cat = btn.getAttribute('data-category');
+        const active = cat === state.category;
+        btn.className = (active
+          ? 'cat-btn flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-sm font-semibold transition bg-slate-900 text-white border-slate-900 shadow-sm'
+          : 'cat-btn flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-sm font-semibold transition bg-white text-slate-700 border-slate-200 hover:border-slate-400 hover:bg-slate-50')
+          + (cat === 'MCA' ? ' col-span-2 sm:col-span-1' : '');
+      });
+
+      document.querySelectorAll('.timeline-btn').forEach(btn => {
+        const tl = btn.getAttribute('data-timeline');
+        const active = tl === state.timeline;
+        btn.className = active
+          ? 'timeline-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white transition'
+          : 'timeline-btn px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      });
+
+      document.querySelectorAll('.client-type-btn').forEach(btn => {
+        const ct = btn.getAttribute('data-client-type');
+        const active = ct === state.clientType;
+        btn.className = active
+          ? 'client-type-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-600 text-white transition shadow-xs'
+          : 'client-type-btn px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      });
+
+      const savedBtn = document.getElementById('savedFilterBtn');
+      savedBtn.className = state.savedOnly
+        ? 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-blue-600 bg-blue-600 text-xs font-semibold text-white transition shadow-sm'
+        : 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition';
+    }
+
+    function renderFeed() {
+      renderKPIsAndCounts();
+      renderFilterButtons();
+
+      const grid = document.getElementById('updatesGrid');
+      const empty = document.getElementById('emptyState');
+      const badge = document.getElementById('resultsCountBadge');
+      const heading = document.getElementById('feedHeading');
+      const insightBanner = document.getElementById('insightBanner');
+      const insightText = document.getElementById('insightText');
+      const toggleAllText = document.getElementById('toggleAllSummariesText');
+
+      const filtered = getFilteredUpdates();
+      badge.textContent = `${filtered.length} ${filtered.length === 1 ? 'update' : 'updates'}`;
+
+      const catLabel = state.category === 'All' ? 'All Regulatory Updates' : `${state.category} Updates`;
+      const tlLabel = state.timeline === 'All' ? '' : ` • ${state.timeline === 'Future' ? 'Upcoming / Future' : state.timeline === 'Older' ? 'Older Updates' : 'Latest / Active'}`;
+      const ctLabel = state.clientType === 'All' ? '' : ` • ${state.clientType}`;
+      heading.textContent = catLabel + tlLabel + ctLabel;
+
+      const printSummaryEl = document.getElementById('printFilterSummary');
+      if (printSummaryEl) printSummaryEl.textContent = `${heading.textContent} (${filtered.length} updates)`;
+
+      const allExpanded = filtered.length > 0 && filtered.every(u => state.expandedSummaries.has(u.id));
+      if (toggleAllText) toggleAllText.textContent = allExpanded ? 'Collapse All Briefs' : 'Expand All Briefs';
+
+      if (state.promptQuery.trim() && !state.isCleared) {
+        insightBanner.classList.remove('hidden');
+        const futureCount = filtered.filter(u => u.timeline === 'Future').length;
+        const activeCount = filtered.filter(u => u.timeline === 'Latest').length;
+        insightText.innerHTML = `Showing <strong>${filtered.length}</strong> matching update(s) for <em>"${escapeHtml(state.promptQuery.trim())}"</em> — <strong>${activeCount}</strong> active now, <strong>${futureCount}</strong> upcoming future change(s).`;
+      } else {
+        insightBanner.classList.add('hidden');
+      }
+
+      if (state.isCleared) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        document.getElementById('emptyTitle').textContent = 'Updates list cleared';
+        document.getElementById('emptySubtitle').innerHTML = 'Type a query for older updates or future changes in the prompt box above and click <strong>Get Updates</strong>, or pick any category button to reload.';
+        lucide.createIcons();
+        return;
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        document.getElementById('emptyTitle').textContent = 'No matching updates found';
+        document.getElementById('emptySubtitle').innerHTML = 'Try broader keywords (e.g., <em>"GST"</em>, <em>"2027"</em>, <em>"Form 167"</em>, <em>"older"</em>) or reset filters to view all tracked notifications.';
+        lucide.createIcons();
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(item => {
+        const tl = getTimelineStyle(item.timeline);
+        const isSaved = state.bookmarks.has(item.id);
+        const isBriefOpen = state.expandedSummaries.has(item.id);
+        const briefPoints = buildBriefPoints(item);
+        const clientTags = getItemClientTypes(item);
+
+        return `
+          <article class="glass-card card-hover rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3.5">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${getCategoryStyle(item.category)}">${escapeHtml(item.category)}</span>
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${tl.cls}">${tl.label}</span>
+                </div>
+                <button type="button" data-bookmark-id="${escapeHtml(item.id)}" class="no-print bookmark-btn p-1.5 rounded-lg border transition ${isSaved ? 'bg-blue-50 border-blue-200 text-blue-600' : 'bg-white border-slate-200 text-slate-400 hover:text-slate-700'}" title="${isSaved ? 'Remove bookmark' : 'Save for clients'}">
+                  <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-current' : ''}"></i>
+                </button>
+              </div>
+
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">${escapeHtml(item.title)}</h3>
+                <p class="text-xs text-slate-500 mt-1 font-medium">${escapeHtml(item.refNo)} • Issued ${escapeHtml(item.issueLabel)}</p>
+              </div>
+
+              <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-2.5 space-y-1">
+                <div class="flex items-start gap-1.5 text-xs">
+                  <i data-lucide="calendar-clock" class="w-3.5 h-3.5 text-amber-600 mt-0.5 shrink-0"></i>
+                  <span><strong class="text-slate-800">Applicability:</strong> <span class="text-slate-700 font-medium">${escapeHtml(item.effectiveLabel)}</span></span>
+                </div>
+                <div class="flex items-start gap-1.5 text-xs">
+                  <i data-lucide="users" class="w-3.5 h-3.5 text-blue-600 mt-0.5 shrink-0"></i>
+                  <span><strong class="text-slate-800">Applies To:</strong> <span class="text-slate-600">${escapeHtml(item.appliesTo)}</span></span>
+                </div>
+              </div>
+
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${escapeHtml(item.summary)}</p>
+
+              <!-- Client Type Badges -->
+              <div class="flex flex-wrap items-center gap-1 pt-0.5">
+                ${clientTags.map(tag => `<span class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${escapeHtml(tag)}</span>`).join('')}
+              </div>
+
+              <!-- Expandable 5-Point Brief Summary Analysis Panel -->
+              ${isBriefOpen ? `
+                <div class="brief-panel rounded-xl bg-blue-50/70 border border-blue-200/90 p-3.5 space-y-2.5 mt-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-blue-200/70">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-900 uppercase tracking-wide">
+                      <i data-lucide="list-checks" class="w-3.5 h-3.5 text-blue-600"></i>
+                      <span>5-Point Brief Analysis</span>
+                    </span>
+                    <div class="no-print flex items-center gap-1.5">
+                      <button type="button" data-copy-brief-id="${escapeHtml(item.id)}" class="copy-brief-inline-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-semibold transition">
+                        <i data-lucide="copy" class="w-3 h-3"></i>
+                        <span>Copy</span>
+                      </button>
+                      <a href="${escapeHtml(getWhatsAppShareUrl(item))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold transition" title="Share 5-point brief on WhatsApp">
+                        <i data-lucide="message-circle" class="w-3 h-3"></i>
+                        <span>WhatsApp</span>
+                      </a>
+                    </div>
+                  </div>
+                  <ul class="space-y-2">
+                    ${briefPoints.map(pt => `
+                      <li class="flex items-start gap-2 text-xs leading-relaxed">
+                        <i data-lucide="${pt.icon}" class="w-3.5 h-3.5 ${pt.color} mt-0.5 shrink-0"></i>
+                        <div>
+                          <strong class="text-slate-900">${escapeHtml(pt.label)}:</strong>
+                          <span class="text-slate-700">${escapeHtml(pt.value)}</span>
+                        </div>
+                      </li>
+                    `).join('')}
+                  </ul>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Card Footer Actions -->
+            <div class="no-print pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" data-summary-id="${escapeHtml(item.id)}" class="summary-toggle-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${isBriefOpen ? 'bg-blue-600 text-white shadow-xs' : 'bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200'}">
+                  <i data-lucide="${isBriefOpen ? 'chevron-up' : 'align-left'}" class="w-3.5 h-3.5"></i>
+                  <span>${isBriefOpen ? 'Hide Summary' : 'Summary'}</span>
+                </button>
+                <button type="button" data-detail-id="${escapeHtml(item.id)}" class="detail-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-blue-700 hover:bg-slate-100 transition">
+                  <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                  <span>Full View</span>
+                </button>
+              </div>
+              <a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+                <span>${escapeHtml(item.sourceName)}</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function renderCalendar() {
+      document.querySelectorAll('.cal-filter-btn').forEach(btn => {
+        const active = btn.getAttribute('data-cal-cat') === state.calendarCategory;
+        btn.className = active
+          ? 'cal-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition'
+          : 'cal-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      });
+
+      const today = new Date('2027-01-01T00:00:00');
+      const list = COMPLIANCE_DEADLINES
+        .filter(d => state.calendarCategory === 'All' || d.category === state.calendarCategory)
+        .sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+
+      const grid = document.getElementById('calendarGrid');
+      grid.innerHTML = list.map(d => {
+        const target = new Date(d.dueDate + 'T00:00:00');
+        const diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
+        let urgencyBadge = { cls: 'bg-slate-100 text-slate-700 border-slate-200', text: `In ${diffDays} days` };
+        if (diffDays <= 0) {
+          urgencyBadge = { cls: 'bg-rose-100 text-rose-800 border-rose-300', text: 'Effective Today' };
+        } else if (diffDays <= 15) {
+          urgencyBadge = { cls: 'bg-amber-100 text-amber-900 border-amber-300', text: `Urgent • ${diffDays}d left` };
+        } else if (diffDays <= 35) {
+          urgencyBadge = { cls: 'bg-blue-100 text-blue-800 border-blue-200', text: `${diffDays} days left` };
+        }
+
+        const waMsg = `🗓️ *Compliance Reminder (${d.dueLabel})*\n*${d.title}*\nApplies to: ${d.appliesTo}\nAction: ${d.action}`;
+        const waHref = `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
+
+        return `
+          <div class="glass-card card-hover rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${getCategoryStyle(d.category)}">${escapeHtml(d.category)}</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${urgencyBadge.cls}">${urgencyBadge.text}</span>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">${escapeHtml(d.dueLabel)}</p>
+                <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug mt-0.5">${escapeHtml(d.title)}</h3>
+              </div>
+              <p class="text-xs text-slate-600"><strong class="text-slate-800">Applies To:</strong> ${escapeHtml(d.appliesTo)}</p>
+              <div class="rounded-xl bg-emerald-50/70 border border-emerald-200/80 p-2.5 text-xs text-emerald-950">
+                <strong>CA Action:</strong> ${escapeHtml(d.action)}
+              </div>
+            </div>
+            <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
+              <a href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                <span>Remind Client</span>
+              </a>
+              ${d.relatedUpdateId ? `
+                <button type="button" data-cal-detail-id="${escapeHtml(d.relatedUpdateId)}" class="cal-detail-btn inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-800 transition">
+                  <span>View Update</span>
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+              ` : '<span class="text-[11px] text-slate-400 font-medium">Recurring Statutory</span>'}
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function renderSources() {
+      document.querySelectorAll('.src-filter-btn').forEach(btn => {
+        const active = btn.getAttribute('data-src-cat') === state.sourceCategory;
+        btn.className = active
+          ? 'src-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition'
+          : 'src-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      });
+
+      const list = OFFICIAL_SOURCES.filter(s => state.sourceCategory === 'All' || s.category === state.sourceCategory);
+      const grid = document.getElementById('sourcesGrid');
+      grid.innerHTML = list.map(src => `
+        <div class="glass-card card-hover rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${getCategoryStyle(src.category)}">${escapeHtml(src.category)}</span>
+              <span class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">${escapeHtml(src.frequency)}</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">${escapeHtml(src.name)}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">${escapeHtml(src.whatToCheck)}</p>
+          </div>
+          <a href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-xl bg-slate-900 hover:bg-blue-700 text-white text-xs font-semibold transition">
+            <span>Visit Official Portal</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function renderPlaybook() {
+      const doneCount = state.playbookDone.size;
+      const total = PLAYBOOK_ITEMS.length;
+      const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+      document.getElementById('playbookProgressText').textContent = `${doneCount} / ${total} done`;
+      document.getElementById('playbookProgressBar').style.width = `${pct}%`;
+
+      const container = document.getElementById('playbookCards');
+      container.innerHTML = PLAYBOOK_ITEMS.map(item => {
+        const checked = state.playbookDone.has(item.id);
+        return `
+          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-3 ${checked ? 'border-emerald-300 bg-emerald-50/30' : ''}">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">${escapeHtml(item.badge)}</span>
+                <button type="button" data-playbook-id="${escapeHtml(item.id)}" class="playbook-toggle inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg border transition ${checked ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
+                  <i data-lucide="${checked ? 'check' : 'circle'}" class="w-3.5 h-3.5"></i>
+                  <span>${checked ? 'Planned / Done' : 'Mark Planned'}</span>
+                </button>
+              </div>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">${escapeHtml(item.title)}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${escapeHtml(item.summary)}</p>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3 text-xs text-slate-700">
+              <strong class="text-slate-900">Why it works:</strong> ${escapeHtml(item.howItHelps)}
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.getElementById('viewFeed').classList.toggle('hidden', tab !== 'feed');
+      document.getElementById('viewCalendar').classList.toggle('hidden', tab !== 'calendar');
+      document.getElementById('viewSources').classList.toggle('hidden', tab !== 'sources');
+      document.getElementById('viewPlaybook').classList.toggle('hidden', tab !== 'playbook');
+
+      const tabMap = {
+        feed: 'navFeedBtn',
+        calendar: 'navCalendarBtn',
+        sources: 'navSourcesBtn',
+        playbook: 'navPlaybookBtn'
+      };
+      Object.entries(tabMap).forEach(([key, id]) => {
+        const el = document.getElementById(id);
+        el.className = key === tab
+          ? 'nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap bg-blue-600 text-white shadow-sm'
+          : 'nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-700/60';
+      });
+
+      if (tab === 'calendar') renderCalendar();
+      if (tab === 'sources') renderSources();
+      if (tab === 'playbook') renderPlaybook();
+      if (tab === 'feed') renderFeed();
+    }
+
+    function openDetailModal(id) {
+      const item = state.updates.find(u => u.id === id);
+      if (!item) return;
+      state.activeDetailId = id;
+      const tl = getTimelineStyle(item.timeline);
+
+      document.getElementById('modalBadges').innerHTML = `
+        <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${getCategoryStyle(item.category)}">${escapeHtml(item.category)}</span>
+        <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${tl.cls}">${tl.label}</span>
+      `;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalRef').textContent = item.refNo;
+      document.getElementById('modalIssued').textContent = `Issued: ${item.issueLabel}`;
+      document.getElementById('modalEffective').textContent = item.effectiveLabel;
+      document.getElementById('modalAppliesTo').textContent = item.appliesTo;
+      document.getElementById('modalSummary').textContent = item.summary;
+      document.getElementById('modalAction').textContent = item.actionPoint;
+      document.getElementById('modalSourceLink').href = item.sourceUrl;
+      document.getElementById('modalWhatsappBtn').href = getWhatsAppShareUrl(item);
+
+      document.getElementById('detailModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+      state.activeDetailId = null;
+    }
+
+    function executeGetUpdates() {
+      const inputEl = document.getElementById('promptInput');
+      const raw = inputEl.value.trim();
+      state.promptQuery = raw;
+      state.isCleared = false;
+
+      if (raw) {
+        const { detectedCategory, detectedTimeline } = analyzePrompt(raw);
+        if (detectedCategory) state.category = detectedCategory;
+        if (detectedTimeline) state.timeline = detectedTimeline;
+      }
+
+      renderFeed();
+      const count = getFilteredUpdates().length;
+      showToast(raw ? `Found ${count} update(s) matching your prompt.` : `Refreshed ${count} regulatory updates.`);
+    }
+
+    function executeClearList() {
+      state.isCleared = true;
+      state.promptQuery = '';
+      document.getElementById('promptInput').value = '';
+      renderFeed();
+      showToast('Update list cleared. Click Get Updates to reload.');
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    function bindEvents() {
+      // Top Navigation Tabs
+      document.getElementById('navFeedBtn').addEventListener('click', () => switchTab('feed'));
+      document.getElementById('navCalendarBtn').addEventListener('click', () => switchTab('calendar'));
+      document.getElementById('navSourcesBtn').addEventListener('click', () => switchTab('sources'));
+      document.getElementById('navPlaybookBtn').addEventListener('click', () => switchTab('playbook'));
+
+      // KPI Shortcuts
+      document.getElementById('kpiAllBtn').addEventListener('click', () => {
+        state.category = 'All';
+        state.timeline = 'All';
+        state.clientType = 'All';
+        state.savedOnly = false;
+        state.isCleared = false;
+        renderFeed();
+      });
+      document.getElementById('kpiActiveBtn').addEventListener('click', () => {
+        state.timeline = 'Latest';
+        state.savedOnly = false;
+        state.isCleared = false;
+        renderFeed();
+      });
+      document.getElementById('kpiFutureBtn').addEventListener('click', () => {
+        state.timeline = 'Future';
+        state.savedOnly = false;
+        state.isCleared = false;
+        renderFeed();
+      });
+      document.getElementById('kpiSavedBtn').addEventListener('click', () => {
+        state.savedOnly = !state.savedOnly;
+        state.isCleared = false;
+        renderFeed();
+      });
+
+      // Category Buttons
+      document.getElementById('categoryButtons').addEventListener('click', e => {
+        const btn = e.target.closest('.cat-btn');
+        if (!btn) return;
+        state.category = btn.getAttribute('data-category');
+        state.isCleared = false;
+        renderFeed();
+      });
+
+      // Timeline Pills
+      document.getElementById('timelinePills').addEventListener('click', e => {
+        const btn = e.target.closest('.timeline-btn');
+        if (!btn) return;
+        state.timeline = btn.getAttribute('data-timeline');
+        state.isCleared = false;
+        renderFeed();
+      });
+
+      // Client-Type Pills
+      document.getElementById('clientTypePills').addEventListener('click', e => {
+        const btn = e.target.closest('.client-type-btn');
+        if (!btn) return;
+        state.clientType = btn.getAttribute('data-client-type');
+        state.isCleared = false;
+        renderFeed();
+      });
+
+      // Quick Prompt Chips
+      document.querySelectorAll('.prompt-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const text = chip.getAttribute('data-prompt');
+          document.getElementById('promptInput').value = text;
+          state.category = 'All';
+          state.timeline = 'All';
+          state.clientType = 'All';
+          state.savedOnly = false;
+          executeGetUpdates();
+        });
+      });
+
+      // Enter key in Prompt Box triggers Get Updates
+      document.getElementById('promptInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          executeGetUpdates();
+        }
+      });
+
+      // Get Updates & Clear List Buttons
+      document.getElementById('getUpdatesBtn').addEventListener('click', executeGetUpdates);
+      document.getElementById('clearListBtn').addEventListener('click', executeClearList);
+
+      // Reset / Reload / Saved / Sort / Expand All / Print / Export
+      document.getElementById('resetQueryBtn').addEventListener('click', () => {
+        state.promptQuery = '';
+        state.category = 'All';
+        state.timeline = 'All';
+        state.clientType = 'All';
+        state.savedOnly = false;
+        state.isCleared = false;
+        document.getElementById('promptInput').value = '';
+        renderFeed();
+      });
+
+      document.getElementById('reloadAllBtn').addEventListener('click', () => {
+        state.promptQuery = '';
+        state.category = 'All';
+        state.timeline = 'All';
+        state.clientType = 'All';
+        state.savedOnly = false;
+        state.isCleared = false;
+        document.getElementById('promptInput').value = '';
+        renderFeed();
+        showToast('Reloaded all regulatory updates.');
+      });
+
+      document.getElementById('savedFilterBtn').addEventListener('click', () => {
+        state.savedOnly = !state.savedOnly;
+        state.isCleared = false;
+        renderFeed();
+      });
+
+      document.getElementById('sortSelect').addEventListener('change', e => {
+        state.sortBy = e.target.value;
+        renderFeed();
+      });
+
+      document.getElementById('toggleAllSummariesBtn').addEventListener('click', () => {
+        const filtered = getFilteredUpdates();
+        if (!filtered.length) return;
+        const allExpanded = filtered.every(u => state.expandedSummaries.has(u.id));
+        if (allExpanded) {
+          filtered.forEach(u => state.expandedSummaries.delete(u.id));
+        } else {
+          filtered.forEach(u => state.expandedSummaries.add(u.id));
+        }
+        renderFeed();
+      });
+
+      document.getElementById('printDigestBtn').addEventListener('click', () => {
+        const filtered = getFilteredUpdates();
+        if (!filtered.length) {
+          showToast('No updates to print. Reload or clear filters first.');
+          return;
+        }
+        filtered.forEach(u => state.expandedSummaries.add(u.id));
+        renderFeed();
+        setTimeout(() => window.print(), 150);
+      });
+
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const data = getFilteredUpdates();
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'ca_pulse_updates.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`Exported ${data.length} update(s) as JSON.`);
+      });
+
+      // Calendar Tab Filter & View Update shortcut
+      document.getElementById('calendarFilterBtns').addEventListener('click', e => {
+        const btn = e.target.closest('.cal-filter-btn');
+        if (!btn) return;
+        state.calendarCategory = btn.getAttribute('data-cal-cat');
+        renderCalendar();
+      });
+
+      document.getElementById('calendarGrid').addEventListener('click', e => {
+        const btn = e.target.closest('.cal-detail-btn');
+        if (!btn) return;
+        openDetailModal(btn.getAttribute('data-cal-detail-id'));
+      });
+
+      // Delegated events inside Updates Grid (Bookmarks, Summary Toggle, Inline Copy, Detail Modal)
+      document.getElementById('updatesGrid').addEventListener('click', e => {
+        const bmBtn = e.target.closest('.bookmark-btn');
+        if (bmBtn) {
+          const id = bmBtn.getAttribute('data-bookmark-id');
+          if (state.bookmarks.has(id)) {
+            state.bookmarks.delete(id);
+            showToast('Removed from saved updates.');
+          } else {
+            state.bookmarks.add(id);
+            showToast('Saved to client checklist.');
+          }
+          persistState();
+          renderFeed();
+          return;
+        }
+
+        const summaryBtn = e.target.closest('.summary-toggle-btn');
+        if (summaryBtn) {
+          const id = summaryBtn.getAttribute('data-summary-id');
+          if (state.expandedSummaries.has(id)) {
+            state.expandedSummaries.delete(id);
+          } else {
+            state.expandedSummaries.add(id);
+          }
+          renderFeed();
+          return;
+        }
+
+        const copyInlineBtn = e.target.closest('.copy-brief-inline-btn');
+        if (copyInlineBtn) {
+          const id = copyInlineBtn.getAttribute('data-copy-brief-id');
+          const item = state.updates.find(u => u.id === id);
+          if (item) copyTextSafe(formatBriefForCopy(item));
+          return;
+        }
+
+        const detailBtn = e.target.closest('.detail-btn');
+        if (detailBtn) {
+          openDetailModal(detailBtn.getAttribute('data-detail-id'));
+        }
+      });
+
+      // Detail Modal Controls
+      document.getElementById('closeDetailModalBtn').addEventListener('click', closeDetailModal);
+      document.getElementById('detailModal').addEventListener('click', e => {
+        if (e.target.id === 'detailModal') closeDetailModal();
+      });
+      document.getElementById('copySummaryBtn').addEventListener('click', () => {
+        const item = state.updates.find(u => u.id === state.activeDetailId);
+        if (!item) return;
+        copyTextSafe(formatBriefForCopy(item));
+      });
+
+      // Add Custom Update Modal Controls
+      const addModal = document.getElementById('addModal');
+      document.getElementById('openAddModalBtn').addEventListener('click', () => {
+        addModal.classList.remove('hidden');
+      });
+      document.getElementById('closeAddModalBtn').addEventListener('click', () => addModal.classList.add('hidden'));
+      document.getElementById('cancelAddBtn').addEventListener('click', () => addModal.classList.add('hidden'));
+      addModal.addEventListener('click', e => {
+        if (e.target.id === 'addModal') addModal.classList.add('hidden');
+      });
+
+      document.getElementById('addUpdateForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const title = document.getElementById('newTitle').value.trim();
+        const category = document.getElementById('newCategory').value;
+        const timeline = document.getElementById('newTimeline').value;
+        const refNo = document.getElementById('newRef').value.trim() || 'Firm Internal Note';
+        const effectiveLabel = document.getElementById('newEffective').value.trim();
+        const appliesTo = document.getElementById('newAppliesTo').value.trim();
+        const summary = document.getElementById('newSummary').value.trim();
+        const sourceUrl = document.getElementById('newUrl').value.trim() || 'https://www.incometaxindia.gov.in/circulars';
+
+        const newItem = {
+          id: 'CUSTOM-' + Date.now(),
+          category,
+          timeline,
+          title,
+          refNo,
+          issueDate: '2027-01-01',
+          issueLabel: '01 Jan 2027',
+          effectiveDate: timeline === 'Future' ? '2027-01-15' : '2027-01-01',
+          effectiveLabel,
+          appliesTo,
+          summary,
+          actionPoint: 'Logged manually by CA team — review applicability for relevant client group.',
+          riskNote: 'Verify statutory timelines and notify affected clients before the effective date.',
+          sourceName: 'Official / Custom Link',
+          sourceUrl,
+          keywords: [category.toLowerCase(), timeline.toLowerCase()],
+          isCustom: true
+        };
+
+        state.updates.unshift(newItem);
+        state.isCleared = false;
+        persistState();
+        document.getElementById('addUpdateForm').reset();
+        addModal.classList.add('hidden');
+        switchTab('feed');
+        showToast('New regulatory update added to feed.');
+      });
+
+      // Official Sources Filter
+      document.getElementById('sourceFilterBtns').addEventListener('click', e => {
+        const btn = e.target.closest('.src-filter-btn');
+        if (!btn) return;
+        state.sourceCategory = btn.getAttribute('data-src-cat');
+        renderSources();
+      });
+
+      // Playbook Checklist Toggle
+      document.getElementById('playbookCards').addEventListener('click', e => {
+        const btn = e.target.closest('.playbook-toggle');
+        if (!btn) return;
+        const id = btn.getAttribute('data-playbook-id');
+        if (state.playbookDone.has(id)) {
+          state.playbookDone.delete(id);
+        } else {
+          state.playbookDone.add(id);
+        }
+        persistState();
+        renderPlaybook();
+      });
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    loadPersistedState();
+    bindEvents();
+    renderFeed();
+    lucide.createIcons();
+    tryLoadLiveUpdatesJson();
+  </script>
+</body>
+</html>
