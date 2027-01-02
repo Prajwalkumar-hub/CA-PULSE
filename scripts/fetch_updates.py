@@ -4,30 +4,30 @@ const crypto = require("crypto");
 
 const UPDATES_FILE = path.join(__dirname, "..", "updates.json");
 const MAX_ITEMS = 60;
-const ITEMS_PER_FEED = 5;
+const ITEMS_PER_FEED = 8;
 
 const RSS_FEEDS = [
   {
     category: "Income Tax",
-    query: "CBDT notification OR circular OR Income Tax Act 2025 India",
+    query: "(CBDT OR \"Income Tax\" notification OR circular) India when:7d",
     defaultAppliesTo: "Income Tax assessees & tax practitioners",
     defaultClients: ["SME / MSME", "Corporate / Ind AS"]
   },
   {
     category: "GST",
-    query: "CBIC GST notification OR GSTN advisory India",
+    query: "(CBIC OR GSTN OR GST notification OR advisory) India when:7d",
     defaultAppliesTo: "GST registered taxpayers & ERP/compliance teams",
     defaultClients: ["SME / MSME", "Exporters", "Corporate / Ind AS"]
   },
   {
     category: "MCA",
-    query: "MCA circular OR Ind AS OR ROC filing extension India",
+    query: "(MCA circular OR \"Ind AS\" OR ROC filing) India when:7d",
     defaultAppliesTo: "Companies, LLPs & statutory auditors",
     defaultClients: ["Corporate / Ind AS", "Audit Firms"]
   },
   {
     category: "CA Tech & ICAI",
-    query: "ICAI announcement OR Peer Review OR auditing standard India",
+    query: "(ICAI announcement OR \"Peer Review\" OR \"Chartered Accountant\" India) when:7d",
     defaultAppliesTo: "Practising CA firms & ICAI members",
     defaultClients: ["Audit Firms"]
   }
@@ -85,7 +85,7 @@ async function fetchFeed(feedCfg) {
   const url = `https://news.google.com/rss/search?q=${encodeURIComponent(feedCfg.query)}&hl=en-IN&gl=IN&ceid=IN:en`;
   try {
     const res = await fetch(url, {
-      headers: { "User-Agent": "CA-Pulse-Updater/2.0" }
+      headers: { "User-Agent": "CA-Pulse-Updater/2.1" }
     });
     if (!res.ok) {
       console.log(`[WARN] HTTP ${res.status} for ${feedCfg.category}`);
@@ -178,7 +178,6 @@ async function main() {
     console.log("[INFO] No brand-new regulatory updates detected today.");
   }
 
-  // Auto-age items older than 90 days into "Older" so the feed stays evergreen every year
   const ninetyDaysAgo = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
   const combined = [...newlyAdded, ...existing]
     .map(item => {
